@@ -170,14 +170,14 @@ function render() {
   cats.forEach(cat => {
     const rows = items.filter(i => i.cat === cat && (!qs || i.n.toLowerCase().includes(qs) || cat.toLowerCase().includes(qs) || (i.includes || []).concat(i.d || []).join(' ').toLowerCase().includes(qs)));
     if (!rows.length) return;
-    h += `<section class="sec"><h2>${esc(cat)}</h2><div class="cols"><span></span><span>Item</span><span>Available</span><span>Qty</span><span>Rate</span></div>`;
+    h += `<section class="sec"><h2>${esc(cat)}</h2><div class="cols"><span></span><span>Item</span><span>${rows.some(r => r.q > 1) ? 'Available' : ''}</span><span>${rows.some(r => r.q > 1) ? 'Qty' : ''}</span><span>Rate</span></div>`;
     rows.forEach(i => {
       const q = sel[i.id] || 0, on = q > 0, cid = 'c' + items.indexOf(i), id = esc(i.id);
       h += `<div class="row${on ? ' sel' : ''}">
         <input type="checkbox" id="${cid}" data-id="${id}"${on ? ' checked' : ''} aria-label="Select ${esc(i.n)}">
         <label for="${cid}"><span class="name">${esc(i.n)}</span>${i.d && i.d.length ? `<ul class="det">${i.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</label>
-        <span class="avail num"><span class="lbl">Available</span>${i.q}</span>
-        <div class="qty"><button data-d="-1" data-id="${id}" aria-label="Fewer ${esc(i.n)}"${q === 0 ? ' disabled' : ''}>−</button><span class="num" aria-live="polite">${q}</span><button data-d="1" data-id="${id}" aria-label="More ${esc(i.n)}"${q >= i.q ? ' disabled' : ''}>+</button></div>
+        ${i.q > 1 ? `<span class="avail num"><span class="lbl">Available</span>${i.q}</span>
+        <div class="qty"><button data-d="-1" data-id="${id}" aria-label="Fewer ${esc(i.n)}"${q === 0 ? ' disabled' : ''}>−</button><span class="num" aria-live="polite">${q}</span><button data-d="1" data-id="${id}" aria-label="More ${esc(i.n)}"${q >= i.q ? ' disabled' : ''}>+</button></div>` : '<span></span><span></span>'}
         <span class="rate num${i.p ? '' : ' ask'}">${i.p ? money(i.p) + '/day' + (i.q > 1 ? ' ea' : '') : 'Ask'}</span>
       </div>`;
       if (i.includes) h += `<div class="inc">Includes: ${esc(i.includes.join(', '))}</div>`;
