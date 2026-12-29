@@ -61,7 +61,10 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0;
 .qty button{width:28px;height:28px;border:1px solid var(--border2);border-radius:6px;background:var(--surface2);cursor:pointer;line-height:1}
 .qty button:disabled{opacity:.35;cursor:default}
 .qty span{min-width:22px;text-align:center}
-.inc{padding:0 16px 12px 50px;font-size:13px;color:var(--text3)}
+.inc{padding:0 16px 14px 50px;font-size:13px;line-height:1.45;color:var(--text2)}
+.inc-h{margin:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.inc ul{margin:0;padding-left:16px}
+.inc li{margin:2px 0}
 .lbl{display:none;font-size:11px;color:var(--text3);margin-right:4px}
 .empty{padding:24px;text-align:center;color:var(--text3)}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border2);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
@@ -161,7 +164,7 @@ function render() {
         <div class="qty"><button data-d="-1" data-id="${id}" aria-label="Fewer ${esc(i.n)}"${q === 0 ? ' disabled' : ''}>−</button><span class="num" aria-live="polite">${q}</span><button data-d="1" data-id="${id}" aria-label="More ${esc(i.n)}"${q >= i.q ? ' disabled' : ''}>+</button></div>` : '<span></span><span></span>'}
         <span class="rate num${i.p ? '' : i.inc ? ' inc' : ' ask'}">${i.p ? money(i.p) + '/day' + (i.q > 1 ? ' ea' : '') : i.inc ? 'Included' : 'Ask'}</span>
       </div>`;
-      if (i.includes) h += `<div class="inc">Includes: ${esc(i.includes.join(', '))}</div>`;
+      if (i.includes) h += `<div class="inc"><p class="inc-h">Includes</p><ul>${i.includes.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`;
     });
     h += '</section>';
   });
