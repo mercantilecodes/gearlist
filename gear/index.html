@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mercantile Gear List</title>
+<meta name="description" content="Mercantile Images rental gear with day rates. Pick what you need and copy your list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f6f3f2;--surface:#fff;--surface2:#f1ecec;--border:#e6dfdf;--border2:#d6cdcd;
+  --text:#1b1617;--text2:#5a5052;--text3:#857a7c;
+  --accent:#b91c1c;--accent-soft:#fbe9e9;--on-accent:#fff;--sel:#fbf3d6;
+  --body:'Archivo',ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121011;--surface:#1b1819;--surface2:#242021;--border:#2e292a;--border2:#3d3637;
+  --text:#f2eeee;--text2:#b3abac;--text3:#8a8082;
+  --accent:#ef4444;--accent-soft:#2c1a1a;--on-accent:#fff;--sel:#2a2410;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121011;--surface:#1b1819;--surface2:#242021;--border:#2e292a;--border2:#3d3637;
+  --text:#f2eeee;--text2:#b3abac;--text3:#8a8082;
+  --accent:#ef4444;--accent-soft:#2c1a1a;--on-accent:#fff;--sel:#2a2410;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:15px;line-height:1.55;padding:28px 16px 140px}
+.wrap{max-width:820px;margin:0 auto}
+button,input{font:inherit;color:inherit}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:0 0 6px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.lede{color:var(--text2);margin:0 0 20px;max-width:62ch}
+.det{margin:4px 0 0;padding-left:16px;font-size:12.5px;line-height:1.45;color:var(--text2)}
+.det li{margin:1px 0}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin-bottom:12px}
+.info label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--text2)}
+.info input{padding:9px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);min-width:0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search{flex:1 1 220px;padding:9px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--surface)}
+.days{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2)}
+.days input{width:64px;padding:8px 10px;border:1px solid var(--border2);border-radius:8px;background:var(--surface);text-align:center}
+.sec{background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.sec h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin:0;padding:12px 16px;border-bottom:1px solid var(--border);font-weight:600}
+.row,.cols{display:grid;grid-template-columns:22px minmax(0,1fr) 64px 100px 110px;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--border)}
+.cols{padding-block:7px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3);border-top:0}
+.cols span:nth-child(3),.cols span:nth-child(4){text-align:center}
+.cols span:last-child{text-align:right}
+.avail{text-align:center;color:var(--text2);font-size:14px}
+.row.sel{background:var(--sel)}
+.row label{cursor:pointer;min-width:0}
+.name{display:block}
+.own{display:block;font-size:12px;color:var(--text3)}
+.rate{text-align:right;color:var(--text2);font-size:14px;white-space:nowrap}
+.rate.ask{color:var(--text3);font-family:var(--body);font-size:13px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent);margin:0;cursor:pointer}
+.qty{display:flex;align-items:center;gap:4px;justify-self:center}
+.qty button{width:28px;height:28px;border:1px solid var(--border2);border-radius:6px;background:var(--surface2);cursor:pointer;line-height:1}
+.qty button:disabled{opacity:.35;cursor:default}
+.qty span{min-width:22px;text-align:center}
+.inc{padding:0 16px 12px 50px;font-size:13px;color:var(--text3)}
+.lbl{display:none;font-size:11px;color:var(--text3);margin-right:4px}
+.empty{padding:24px;text-align:center;color:var(--text3)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border2);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.tot{flex:1 1 200px}
+.tot strong{font-size:20px;display:block}
+.tot small{color:var(--text3);font-size:12px}
+.btn{padding:10px 16px;border-radius:8px;border:1px solid var(--border2);background:var(--surface2);cursor:pointer;font-weight:500;text-decoration:none;color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+.note{font-size:13px;color:var(--text3);margin:20px 0 0}
+.note a{color:inherit}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--text);color:var(--bg);padding:8px 14px;border-radius:8px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.hid{position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0}
+.lede a{color:inherit}
+.lede.contact{margin-bottom:8px;font-size:14px}
+.rate.inc{color:var(--text3);font-family:var(--body);font-size:13px}
+@media (max-width:560px){
+  h1{font-size:25px}
+  .cols{display:none}
+  .row{grid-template-columns:22px minmax(0,1fr) auto;row-gap:6px}
+  .row label{grid-column:2}
+  .qty{grid-column:3;grid-row:1}
+  .avail{grid-column:2;grid-row:2;text-align:left;font-size:13px}
+  .rate{grid-column:3;grid-row:2;text-align:right}
+  .lbl{display:inline}
+}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov[hidden]{display:none}
+.modal{position:relative;background:var(--surface);border:1px solid var(--border2);border-radius:14px;padding:20px;width:100%;max-width:520px;max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.modal h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.modal textarea{width:100%;padding:10px 12px;border:1px solid var(--border2);border-radius:8px;background:var(--surface2);color:var(--text);font-family:var(--mono);font-size:13px;line-height:1.5;resize:vertical}
+.mnote{margin:0;font-size:13px;color:var(--text3)}
+.mnote a{color:inherit}
+.mact{display:flex;gap:8px;flex-wrap:wrap}
+.close{position:absolute;top:10px;right:12px;border:0;background:none;font-size:24px;line-height:1;color:var(--text3);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Mercantile Images · Gear list</p>
+  <h1>Rental gear</h1>
+  <p class="lede contact">Trevr Merchant · <a href="tel:+17208913661">720-891-3661</a> · <a href="https://trevrmerchant.com">trevrmerchant.com</a></p>
+  <p class="lede">Check what you'd like and set quantities and days. Copy list gives you a plain list with rates and a total to paste wherever you need it.</p>
+  <div class="controls">
+    <input class="search" id="q" type="search" placeholder="Search gear" autocomplete="off" aria-label="Search gear">
+    <label class="days">Days <input id="days" type="number" min="1" value="1" inputmode="numeric"></label>
+  </div>
+  <div id="list"></div>
+  <p class="note">Rates are per day. "Ask" means the item is available and priced with your quote. Carts, ladders, tables and chairs come with the gear they support. Questions? <a href="mailto:trevrmerchant@gmail.com">trevrmerchant@gmail.com</a> · <a href="https://trevrmerchant.com">trevrmerchant.com</a></p>
+</div>
+
+<div class="bar">
+  <div class="wrap">
+    <div class="tot"><strong class="num" id="total">$0</strong><small id="sub">Nothing selected yet</small></div>
+    <button class="btn primary" id="copy" aria-disabled="true">Copy list</button>
+  </div>
+</div>
+<textarea id="reqText" class="hid" readonly tabindex="-1" aria-hidden="true"></textarea>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const DATA = {"cats": [{"cat": "Camera", "items": [{"n": "Red V-Raptor 8K VV", "p": 900, "q": 1, "d": ["Mounts: native RF, Kippertie Revolva EF and PL", "Media: (2) 660GB and (2) 1TB Red CFexpress", "Power: (9) Core SWX Nano Micro 147Wh"]}, {"n": "Canon R5C 8K cinema / stills camera", "p": 350, "q": 1, "d": ["Mounts: native RF, EF adapter, Canon speed booster", "Media: (2) 512GB", "Power: (4) Core SWX Nano V-mounts (Gold mount available)"]}, {"n": "Canon C500 MKII", "p": 450, "q": 1, "d": ["Mounts: EF, PL", "Media: (2) 512GB", "Power: (6) IDX V-mounts, (5) Canon BP-A60"]}, {"n": "Sony FX6", "p": 350, "q": 1, "d": ["Mounts: E-mount, with EF and PL adapters", "Media: (2) 1TB CFexpress Type A", "Power: (4) Core SWX Nano Micro 147Wh, Gold mount plates"]}, {"n": "Sony FX3", "p": 200, "q": 1, "d": ["Mounts: E-mount, with EF and PL adapters", "Media: (2) 240GB CFexpress Type A", "Power: (4) Sony NP-FZ100"]}, {"n": "Sony FX2 package", "p": 250, "q": 1, "d": ["Mounts: PL", "Monitor: SmallHD Indie 5", "Power: Gold mount plate"]}]}, {"cat": "Lenses", "items": [{"n": "Laowa Ranger FF parfocal zoom set, T2.9", "p": 450, "q": 1, "d": ["16-30mm, 28-75mm, 75-180mm"]}, {"n": "Canon lens set", "p": 250, "q": 1, "d": ["RF 15-35mm, RF 28-70mm, EF 70-200mm, 35mm, 85mm"]}, {"n": "Cinevised vintage Nikon Nikkor primes", "p": 125, "q": 1, "d": ["24mm f/2, 35mm f/2, 50mm f/1.2, 85mm f/1.4"]}]}, {"cat": "Support", "items": [{"n": "CamGear Elite 18 tripod", "p": 60, "q": 1}, {"n": "Sachtler Video 18 tripod", "p": 60, "q": 1}, {"n": "Sachtler Video 17 tripod", "p": 50, "q": 1}, {"n": "Dana Dolly kit", "p": 50, "q": 1}, {"n": "Tripod dolly", "p": 25, "q": 1}, {"n": "DJI Ronin RS3", "p": 125, "q": 1}, {"n": "EasyRig Vario 5 + Serene Arm", "p": 175, "q": 1}]}, {"cat": "Audio", "items": [{"n": "Sound Devices MixPre-6", "p": 250, "q": 1}, {"n": "Rode Wireless lav", "p": 0, "q": 1}, {"n": "Sanken COS-11D wired lav", "p": 0, "q": 1}, {"n": "Sennheiser MKH 50 dialog mic", "p": 0, "q": 1}, {"n": "Audio survival accessories", "p": 0, "q": 1}, {"n": "Headphones", "p": 0, "q": 1}]}, {"cat": "Lighting", "items": [{"n": "Aputure 1200X", "p": 250, "q": 2, "d": ["Includes CF12 Fresnel and cone set (wide, medium, narrow)"]}, {"n": "Aputure Storm 400X", "p": 125, "q": 1, "d": ["CF7 Fresnel"]}, {"n": "Aputure Nova P600C", "p": 125, "q": 2}, {"n": "Aputure Spotlight, 36° lens", "p": 75, "q": 1, "d": ["Bowens mount"]}, {"n": "Aputure Infinibar PB12 4-light kit", "p": 250, "q": 1, "d": ["4 ft"]}, {"n": "Nanlite PavoSlim 360C", "p": 135, "q": 1}, {"n": "Nanlite PavoSlim 240C", "p": 125, "q": 1}, {"n": "Nanlite PavoSlim 120C", "p": 75, "q": 2}, {"n": "Aputure 80C with softbox", "p": 50, "q": 1}, {"n": "Aputure 80C 4-light kit", "p": 200, "q": 1}, {"n": "Aputure MC Pro 2-light kit", "p": 50, "q": 1}, {"n": "Amaran F21C", "p": 50, "q": 1}, {"n": "Amaran F22C with lantern", "p": 75, "q": 1}, {"n": "Aputure B7C bulbs (pair)", "p": 15, "q": 1}, {"n": "Intellytech Mega 8 RGBWW Litecloth", "p": 150, "q": 1, "d": ["3x5 ft, with lantern and softbox"]}, {"n": "Pavotubes", "p": 125, "q": 1, "d": ["(1) 10 in, (2) 2 ft, (2) 4 ft"]}, {"n": "Aputure Sidus One", "p": 0, "q": 1, "d": ["CRMX / DMX control"]}]}, {"cat": "Streaming", "items": [{"n": "Camlink 4K HDMI to USB", "p": 150, "q": 1}, {"n": "ATEM Mini Pro 4-input switcher", "p": 0, "q": 1}, {"n": "Scarlett 4i4 audio interface", "p": 0, "q": 1}, {"n": "SDI / HDMI converters", "p": 0, "q": 1}, {"n": "SDI cables", "p": 0, "q": 1, "d": ["75, 50 and 25 ft"]}, {"n": "HDMI cables", "p": 0, "q": 1, "d": ["50, 25 and 15 ft"]}]}, {"cat": "Video assist", "items": [{"n": "Atomos 19M 19 in monitor", "p": 75, "q": 1}, {"n": "Flanders Scientific DM240 24 in monitor", "p": 175, "q": 1}, {"n": "Flanders Scientific DM170 17 in monitor", "p": 75, "q": 1}, {"n": "SmallHD Cine7 500XT receiver", "p": 150, "q": 1}, {"n": "Odyssey 7Q 7 in monitor", "p": 35, "q": 1}, {"n": "Atomos Ninja 5 in", "p": 25, "q": 1}, {"n": "Teradek Bolt 6 (1:1)", "p": 150, "q": 1}, {"n": "Teradek Bolt 500 XT (1:2)", "p": 100, "q": 1}, {"n": "MacBook Pro", "p": 50, "q": 1}, {"n": "vMix PC", "p": 300, "q": 1, "d": ["4 SDI in / out"]}, {"n": "iPad prompter", "p": 25, "q": 1}, {"n": "iPad Air 11 in", "p": 35, "q": 1}, {"n": "iKan 17 in teleprompter", "p": 125, "q": 1}, {"n": "Hollyland Solidcom C1 Pro headsets (6)", "p": 150, "q": 1, "d": ["Up to 9 with added rental"]}]}, {"cat": "Carts and production", "items": [{"n": "Yaeger Pro Senior camera assistant cart", "p": 150, "q": 1}, {"n": "Carts, ladders, tables and chairs", "p": 0, "q": 1, "d": ["Included with associated gear", "5 ft and 8 ft step ladders, (2) 6 ft folding tables, (6) camp chairs", "Magliner Junior, Rock n Roller R12, Studio Carts Duz-All, (2) Uline hampers with off-road tires", "Grip House Deluxe C-stand cart, Grip House Mini Muscle cart"], "inc": 1}]}, {"cat": "Vehicle", "items": [{"n": "2020 Ram ProMaster 2500 with Palfinger liftgate", "p": 150, "q": 1}]}], "pkg": {"n": "Grip and electric package (van included)", "p": 400, "includes": ["4x4 frames: UB muslin, black muslin, Ultrabounce, full grid, 1/4 grid, opal, 216, 250", "4x4 solid floppies ×4", "4x4 mirror board", "6x6 butterfly kit (solid, 1/4, 1/2, full grid)", "8x8 butterfly kit (solid, 1/4, 1/2, full grid)", "Double riser combos ×2", "Triple riser combos ×2", "Combo wheel sets ×2", "Beefy baby stands ×4", "Premie baby stands ×2", "C-stands ×12 (8 full, 2 baby, 2 premie)", "Slider stands ×2", "Grid clamps (2 baby, 1 junior)", "Clamp crate (4 Cardellinis, 2 mafers, 2 Quakers, 2 bar clamps)", "Rigging crate (5/8 speed C, C-clamps, Menace arm kit, wall spreader)", "25 lb shot bags ×12", "35 lb shot bags ×8", "Apple box families ×2 + 1 nested family", "50 ft stingers ×10", "Cube taps ×10", "Power strips ×4", "Squeezers ×4", "2020 Ram ProMaster 2500 with liftgate"]}};
+const KEY = 'mi-gearlist-v1';
+
+const items = [];
+DATA.cats.forEach(c => c.items.forEach(i => items.push({id: c.cat + '|' + i.n, cat: c.cat, n: i.n, p: i.p, q: i.q, d: i.d || [], inc: !!i.inc})));
+const gi = items.findIndex(i => i.cat === 'Carts and production');
+items.splice(gi < 0 ? items.length : gi, 0, {id: 'pkg', cat: 'Grip and electric', n: DATA.pkg.n, p: DATA.pkg.p, q: 1, includes: DATA.pkg.includes, d: []});
+
+let sel = {}, days = 1;
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); sel = s.sel || {}; days = Math.max(1, s.days || 1); } catch (e) {}
+Object.keys(sel).forEach(k => { if (!items.some(i => i.id === k)) delete sel[k]; });
+function save() { try { localStorage.setItem(KEY, JSON.stringify({sel, days})); } catch (e) {} }
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString();
+$('days').value = days;
+
+function render() {
+  const qs = $('q').value.trim().toLowerCase();
+  const cats = [...new Set(items.map(i => i.cat))];
+  let h = '';
+  cats.forEach(cat => {
+    const rows = items.filter(i => i.cat === cat && (!qs || i.n.toLowerCase().includes(qs) || cat.toLowerCase().includes(qs) || (i.includes || []).concat(i.d || []).join(' ').toLowerCase().includes(qs)));
+    if (!rows.length) return;
+    h += `<section class="sec"><h2>${esc(cat)}</h2><div class="cols"><span></span><span>Item</span><span>${rows.some(r => r.q > 1) ? 'Available' : ''}</span><span>${rows.some(r => r.q > 1) ? 'Qty' : ''}</span><span>Rate</span></div>`;
+    rows.forEach(i => {
+      const q = sel[i.id] || 0, on = q > 0, cid = 'c' + items.indexOf(i), id = esc(i.id);
+      h += `<div class="row${on ? ' sel' : ''}">
+        <input type="checkbox" id="${cid}" data-id="${id}"${on ? ' checked' : ''} aria-label="Select ${esc(i.n)}">
+        <label for="${cid}"><span class="name">${esc(i.n)}</span>${i.d && i.d.length ? `<ul class="det">${i.d.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</label>
+        ${i.q > 1 ? `<span class="avail num"><span class="lbl">Available</span>${i.q}</span>
+        <div class="qty"><button data-d="-1" data-id="${id}" aria-label="Fewer ${esc(i.n)}"${q === 0 ? ' disabled' : ''}>−</button><span class="num" aria-live="polite">${q}</span><button data-d="1" data-id="${id}" aria-label="More ${esc(i.n)}"${q >= i.q ? ' disabled' : ''}>+</button></div>` : '<span></span><span></span>'}
+        <span class="rate num${i.p ? '' : i.inc ? ' inc' : ' ask'}">${i.p ? money(i.p) + '/day' + (i.q > 1 ? ' ea' : '') : i.inc ? 'Included' : 'Ask'}</span>
+      </div>`;
+      if (i.includes) h += `<div class="inc">Includes: ${esc(i.includes.join(', '))}</div>`;
+    });
+    h += '</section>';
+  });
+  $('list').innerHTML = h || `<div class="sec empty">No gear matches “${esc(qs)}”.</div>`;
+  summary();
+}
+
+function chosen() { return items.filter(i => sel[i.id] > 0); }
+function summary() {
+  const c = chosen();
+  const perDay = c.reduce((s, i) => s + i.p * sel[i.id], 0);
+  const asks = c.filter(i => !i.p && !i.inc).length;
+  $('total').textContent = c.length ? money(perDay * days) : '$0';
+  $('sub').textContent = c.length
+    ? `${c.length} item${c.length > 1 ? 's' : ''} · ${money(perDay)}/day × ${days} day${days > 1 ? 's' : ''}${asks ? ` · ${asks} priced on quote` : ''}`
+    : 'Nothing selected yet';
+  const dis = c.length ? 'false' : 'true';
+  $('copy').setAttribute('aria-disabled', dis);
+}
+function text() {
+  const c = chosen();
+  const perDay = c.reduce((s, i) => s + i.p * sel[i.id], 0);
+  const asks = c.some(i => !i.p && !i.inc);
+  const lines = c.map(i => `${i.n}${sel[i.id] > 1 ? ' ×' + sel[i.id] : ''}: ${i.p ? money(i.p * sel[i.id]) + '/day' : i.inc ? 'included' : 'rate on quote'}`);
+  return `${lines.join('\n')}\n\n${money(perDay)}/day × ${days} day${days > 1 ? 's' : ''} = ${money(perDay * days)}${asks ? ' (plus items priced on quote)' : ''}`;
+}
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('show'), 1600); }
+
+document.addEventListener('change', e => {
+  const id = e.target.dataset.id; if (!id) return;
+  if (e.target.checked) sel[id] = 1; else delete sel[id];
+  save(); render();
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.qty button'); if (!b) return;
+  const i = items.find(x => x.id === b.dataset.id);
+  const next = Math.min(i.q, Math.max(0, (sel[i.id] || 0) + Number(b.dataset.d)));
+  if (next) sel[i.id] = next; else delete sel[i.id];
+  save(); render();
+});
+$('q').addEventListener('input', render);
+$('days').addEventListener('input', e => { days = Math.max(1, parseInt(e.target.value) || 1); save(); summary(); });
+async function copyText() {
+  const t = text();
+  try { await navigator.clipboard.writeText(t); toast('List copied'); return; } catch (e) {}
+  const ta = $('reqText'); ta.value = t; ta.select();
+  try { document.execCommand('copy'); toast('List copied'); }
+  catch (e) { toast('Select the text and copy it manually.'); }
+}
+$('copy').addEventListener('click', () => { if (chosen().length) copyText(); });
+render();
+</script>
+</body>
+</html>
